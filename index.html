@@ -10,7 +10,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;bo
 nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#38280b,#17120a);color:#ffe3a0;padding:10px 15px;border-radius:9px}.btn.ghost{background:#121212;border-color:#51452c;color:#eee}.btn:hover{filter:brightness(1.2)}
 .hero{text-align:center;padding:56px 10px 38px}.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}.hero h1{font:clamp(34px,6vw,64px)/1.05 Georgia,serif;letter-spacing:2px;margin:12px 0;color:#f4d58c}.hero p{color:var(--muted);max-width:620px;margin:14px auto 24px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}.toolbar input{flex:1;min-width:190px}.field,input,textarea,select{background:#090909;color:#f8f2e7;border:1px solid #49391c;border-radius:8px;padding:11px;width:100%;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#15120c;border:1px solid #49391c;color:#c9b98f;padding:8px 13px;border-radius:99px}.filter.active{background:#6d4d13;color:#fff0c4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(160deg,#17140e,#0e0e0e 65%);border:1px solid var(--line);border-radius:14px;overflow:hidden}.preview{height:170px;display:grid;place-items:center;background:radial-gradient(circle,#2c210d,#090909 70%);border-bottom:1px solid var(--line);font-size:46px}.cardbody{padding:15px}.card h3{margin:0 0 5px;color:#f3d28a}.meta,.small{color:var(--muted);font-size:12px}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(160deg,#17140e,#0e0e0e 65%);border:1px solid var(--line);border-radius:14px;overflow:hidden}.preview{height:170px;display:grid;place-items:center;background:radial-gradient(circle,#2c210d,#090909 70%);border-bottom:1px solid var(--line);font-size:46px;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain;padding:8px}.admin-preview{display:block;max-width:220px;max-height:150px;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#080808}.cardbody{padding:15px}.card h3{margin:0 0 5px;color:#f3d28a}.meta,.small{color:var(--muted);font-size:12px}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
 .panel{background:linear-gradient(145deg,#17130b,#0d0d0d);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:15px;z-index:10}.modal{width:min(460px,100%);background:#100e0a;border:1px solid var(--gold2);border-radius:16px;padding:22px}.modal h2{color:#f2d18a;margin-top:0}.stack{display:grid;gap:12px}.notice{padding:11px 13px;border-radius:8px;background:#1a160e;border:1px solid #55421d;color:#e8d5a5;margin:12px 0}.mosaic{white-space:pre;overflow:auto;background:#050505;color:#f6d46e;border:1px solid #4b3b1b;border-radius:10px;padding:14px;font:13px/1.2 ui-monospace,monospace;max-height:300px}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:25px 0;color:#827b70;text-align:center;font-size:12px}label{font-size:12px;color:#cdbb91;display:block;margin-bottom:5px}.row{display:flex;gap:10px}.row>*{flex:1}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}.brand img{width:65px;height:50px}.hero{padding-top:38px}.row{flex-direction:column}}
@@ -33,7 +33,7 @@ body::after{
 <div id="setupNotice" class="notice hidden"></div><section id="gallery"><div class="toolbar"><input id="search" placeholder="Rechercher une mosaïque…"><div class="filters" id="filters"></div></div><div class="small" id="count"></div><div class="grid" id="cards"></div></section>
 <section id="admin" class="hidden"><div class="panel"><h2>Administration privée</h2><p class="small">La connexion administrateur est séparée : aucun compte visiteur n'est nécessaire. Connecte-toi avec les identifiants admin configurés dans Supabase.</p>
 <div id="adminLogin" class="stack"><div><label>Adresse e-mail administrateur</label><input id="adminName" type="email" placeholder="Ton adresse e-mail Supabase"></div><div><label>Mot de passe administrateur</label><input id="adminPass" type="password"></div><button class="btn" id="adminSignIn">Connexion admin</button></div>
-<div id="adminTools" class="hidden"><div class="row"><button class="btn ghost" id="adminSignOut">Déconnexion admin</button></div><h3>Ajouter une mosaïque</h3><div class="stack"><div><label>Nom</label><input id="newTitle" placeholder="Ex. Dragon doré"></div><div class="row"><div><label>Collection</label><input id="newCategory" placeholder="fantasy"></div><div><label>Aperçu</label><input id="newPreview" value="🌌"></div></div><div><label>Texte complet de la mosaïque</label><textarea id="newText" rows="6"></textarea></div><button class="btn" id="addMosaic">Publier la mosaïque</button></div>
+<div id="adminTools" class="hidden"><div class="row"><button class="btn ghost" id="adminSignOut">Déconnexion admin</button></div><h3>Ajouter une mosaïque</h3><div class="stack"><div><label>Nom</label><input id="newTitle" placeholder="Ex. Dragon doré"></div><div class="row"><div><label>Collection</label><input id="newCategory" placeholder="fantasy"></div><div><label>Image d’aperçu (PNG, JPG, WEBP ou GIF)</label><input id="newPreviewFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><div class="small">Image de miniature uniquement — 5 Mo maximum.</div><img id="newPreviewImage" class="admin-preview hidden" alt="Aperçu de l’image sélectionnée"></div></div><div><label>Texte complet de la mosaïque</label><textarea id="newText" rows="6"></textarea></div><button class="btn" id="addMosaic">Publier la mosaïque</button></div>
 <hr style="border-color:#3a2d16;margin:25px 0"><h3>Créer un code universel</h3><div class="row"><div><label>Nombre maximal d'utilisations</label><input id="codeUses" type="number" min="1" value="1"></div></div><button class="btn" id="makeCode" style="margin-top:12px">Générer le code universel</button><div id="generatedCode" class="notice hidden"></div></div><div id="adminMsg" class="small"></div></div></section>
 <footer>CUNNING'S CORP® · PIXEL GALLERY<br>Une galerie communautaire de créations en mosaïque.</footer></div><div id="modalHost"></div>
 <script>
@@ -53,7 +53,7 @@ function isUnlocked(id){try{return JSON.parse(localStorage.getItem("ccpg_unlocke
 function setUnlocked(id){const a=JSON.parse(localStorage.getItem("ccpg_unlocked")||"[]");if(!a.includes(id))a.push(id);localStorage.setItem("ccpg_unlocked",JSON.stringify(a))}
 function render(){const cats=["Tout",...new Set(mosaics.map(m=>m.category).filter(Boolean))];$("filters").innerHTML=cats.map(c=>`<button class="filter ${c===activeFilter?"active":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.c;render()});
 const q=$("search").value.toLowerCase(),list=mosaics.filter(m=>(activeFilter==="Tout"||m.category===activeFilter)&&(`${m.title} ${m.category}`).toLowerCase().includes(q));$("count").textContent=list.length+" mosaïque(s)";
-$("cards").innerHTML=list.map(m=>`<article class="card"><div class="preview">${esc(m.preview||"🌌")}</div><div class="cardbody"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.category||"Sans collection")}</div><div class="cardfoot"><span class="meta">${isUnlocked(m.id)?"Débloquée sur cet appareil":"Code requis"}</span><button class="btn" data-id="${esc(m.id)}">${isUnlocked(m.id)?"Copier":"Obtenir"}</button></div></div></article>`).join("");$("cards").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openMosaic(b.dataset.id));}
+$("cards").innerHTML=list.map(m=>`<article class="card"><div class="preview">${m.preview&&/^https?:\/\//i.test(m.preview)?`<img src="${esc(m.preview)}" alt="Aperçu de ${esc(m.title)}" loading="lazy">`:esc(m.preview||"🌌")}</div><div class="cardbody"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.category||"Sans collection")}</div><div class="cardfoot"><span class="meta">${isUnlocked(m.id)?"Débloquée sur cet appareil":"Code requis"}</span><button class="btn" data-id="${esc(m.id)}">${isUnlocked(m.id)?"Copier":"Obtenir"}</button></div></div></article>`).join("");$("cards").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openMosaic(b.dataset.id));}
 async function load(){if(!sb){mosaics=samples;$("setupNotice").textContent="Mode aperçu : connecte Supabase pour activer les codes et l'administration sur Internet.";$("setupNotice").classList.remove("hidden");render();return}
 const {data,error}=await sb.from("mosaics").select("*").eq("published",true).order("created_at",{ascending:false});mosaics=error?[]:data||[];render()}
 function openMosaic(id){const m=mosaics.find(x=>x.id===id);if(!m)return;if(!isUnlocked(id)){pop("Débloquer cette mosaïque",`<p class="small">Entre le code fourni par Cunning's Corp®.</p><form id="redeem" class="stack"><input id="codeInput" required placeholder="XXXX-XXXX-XXXX-XXXX" pattern="[A-Za-z0-9]{4}(-[A-Za-z0-9]{4}){3}"><button class="btn">Valider le code</button><div id="redeemMsg" class="small"></div></form>`);
@@ -74,7 +74,34 @@ if(p?.role!=="admin"){
   return;
 }adminSession=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");$("adminMsg").textContent="Connecté en administrateur."};
 $("adminSignOut").onclick=async()=>{await sb.auth.signOut();adminSession=false;$("adminTools").classList.add("hidden");$("adminLogin").classList.remove("hidden")};
-$("addMosaic").onclick=async()=>{if(!adminSession)return;const {error}=await sb.from("mosaics").insert({title:$("newTitle").value.trim(),category:$("newCategory").value.trim().toLowerCase(),preview:$("newPreview").value.trim(),mosaic_text:$("newText").value,published:true});if(error)alert(error.message);else{alert("Mosaïque publiée.");await load()}};
+let selectedPreviewFile=null;
+$("newPreviewFile").onchange=()=>{
+  const file=$("newPreviewFile").files?.[0]||null;
+  selectedPreviewFile=file;
+  const img=$("newPreviewImage");
+  if(!file){img.src="";img.classList.add("hidden");return;}
+  if(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type)||file.size>5*1024*1024){
+    alert("Choisis une image PNG, JPG, WEBP ou GIF de 5 Mo maximum.");
+    $("newPreviewFile").value="";selectedPreviewFile=null;img.src="";img.classList.add("hidden");return;
+  }
+  img.src=URL.createObjectURL(file);img.classList.remove("hidden");
+};
+$("addMosaic").onclick=async()=>{
+  if(!adminSession)return;
+  const title=$("newTitle").value.trim(),category=$("newCategory").value.trim().toLowerCase(),mosaicText=$("newText").value;
+  if(!title||!mosaicText.trim()||!selectedPreviewFile){alert("Remplis le nom, le texte de la mosaïque et choisis une image d’aperçu.");return;}
+  const file=selectedPreviewFile;
+  const extension=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[file.type];
+  const filePath=`${crypto.randomUUID()}.${extension}`;
+  const uploadResult=await sb.storage.from("mosaic-previews").upload(filePath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+  if(uploadResult.error){alert("Impossible d’envoyer l’image : "+uploadResult.error.message+"\nVérifie que le bucket Supabase ‘mosaic-previews’ a bien été créé.");return;}
+  const {data:publicData}=sb.storage.from("mosaic-previews").getPublicUrl(filePath);
+  const {error}=await sb.from("mosaics").insert({title,category,preview:publicData.publicUrl,mosaic_text:mosaicText,published:true});
+  if(error){await sb.storage.from("mosaic-previews").remove([filePath]);alert(error.message);return;}
+  alert("Mosaïque publiée avec son image d’aperçu !");
+  $("newTitle").value="";$("newCategory").value="";$("newText").value="";$("newPreviewFile").value="";$("newPreviewImage").src="";$("newPreviewImage").classList.add("hidden");selectedPreviewFile=null;
+  await load();
+};
 $("makeCode").onclick=async()=>{if(!adminSession)return;const code=randomCode(),{error}=await sb.from("gallery_codes").insert({code,mosaic_id:null,max_uses:Math.max(1,Number($("codeUses").value)||1)});if(error)alert(error.message);else{$("generatedCode").textContent="Code à conserver : "+code;$("generatedCode").classList.remove("hidden")}};
 load();
 </script></body></html>
