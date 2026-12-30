@@ -48,9 +48,22 @@ $("redeem").onsubmit=async e=>{e.preventDefault();if(!sb){$("redeemMsg").textCon
 pop(esc(m.title),`<p class="small">Mosaïque débloquée sur cet appareil.</p><pre class="mosaic" id="mosaic">${esc(m.mosaic_text)}</pre><button class="btn" id="copy" style="width:100%">Copier la mosaïque</button><div id="copyMsg" class="small"></div>`);$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(m.mosaic_text);$("copyMsg").textContent="Mosaïque copiée !"}catch{$("copyMsg").textContent="Sélectionne le texte pour le copier."}}}
 function randomCode(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",p=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>c[x%c.length]).join("");return `${p()}-${p()}-${p()}-${p()}`}
 $("galleryNav").onclick=$("browse").onclick=()=>show("gallery");$("adminNav").onclick=()=>show("admin");$("search").oninput=render;
-$("adminSignIn").onclick=async()=>{if(!sb){$("adminMsg").textContent="Configure Supabase avant la connexion admin.";return}const email=$("adminName").value.trim(),password=$("adminPass").value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){$("adminMsg").textContent=error.message;return}const {data:p}=await sb.from("profiles").select("role").eq("id",data.user.id).single();if(p?.role!=="admin"){await sb.auth.signOut();$("adminMsg").textContent="Ce compte n'a pas les droits administrateur.";return}adminSession=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");$("adminMsg").textContent="Connecté en administrateur."};
+$("adminSignIn").onclick=async()=>{if(!sb){$("adminMsg").textContent="Configure Supabase avant la connexion admin.";return}const email=$("adminName").value.trim(),password=$("adminPass").value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){$("adminMsg").textContent=error.message;return}const {data:p,error:profileError}=await sb.from("profiles").select("role").eq("id",data.user.id).single();
+
+if(profileError){
+  $("adminMsg").textContent="Erreur de lecture du profil : "+profileError.message;
+  return;
+}
+
+if(p?.role!=="admin"){
+  await sb.auth.signOut();
+  $("adminMsg").textContent="Rôle reçu : "+(p?.role||"aucun")+" — accès refusé.";
+  return;
+}adminSession=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");$("adminMsg").textContent="Connecté en administrateur."};
 $("adminSignOut").onclick=async()=>{await sb.auth.signOut();adminSession=false;$("adminTools").classList.add("hidden");$("adminLogin").classList.remove("hidden")};
 $("addMosaic").onclick=async()=>{if(!adminSession)return;const {error}=await sb.from("mosaics").insert({title:$("newTitle").value.trim(),category:$("newCategory").value.trim().toLowerCase(),preview:$("newPreview").value.trim(),mosaic_text:$("newText").value,published:true});if(error)alert(error.message);else{alert("Mosaïque publiée.");await load()}};
 $("makeCode").onclick=async()=>{if(!adminSession)return;const code=randomCode(),{error}=await sb.from("gallery_codes").insert({code,mosaic_id:$("codeMosaic").value,max_uses:Math.max(1,Number($("codeUses").value)||1)});if(error)alert(error.message);else{$("generatedCode").textContent="Code à conserver : "+code;$("generatedCode").classList.remove("hidden")}};
 load();
 </script></body></html>
+
+
