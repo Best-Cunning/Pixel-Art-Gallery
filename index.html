@@ -161,6 +161,14 @@ $("addMosaic").onclick=async()=>{
   $("newTitle").value="";$("newCategory").value="";$("newText").value="";$("newPreviewFile").value="";$("newPreviewImage").src="";$("newPreviewImage").classList.add("hidden");selectedPreviewFile=null;
   await load();
 };
-$("makeCode").onclick=async()=>{if(!adminSession)return;const code=randomCode(),{error}=await sb.from("gallery_codes").insert({code,mosaic_id:null,max_uses:Math.max(1,Number($("codeUses").value)||1)});if(error)alert(error.message);else{$("generatedCode").textContent="Code à conserver : "+code;$("generatedCode").classList.remove("hidden")}};
+$("makeCode").onclick=async()=>{
+  if(!adminSession)return;
+  const code=randomCode();
+  const maxUses=Math.max(1,Number($("codeUses").value)||1);
+  const {error}=await sb.from("gallery_codes").insert({"Code":code,mosaic_id:null,max_uses:maxUses,"Actif":true});
+  if(error){alert("Impossible de créer le code : "+error.message);return;}
+  $("generatedCode").textContent="Code à conserver : "+code;
+  $("generatedCode").classList.remove("hidden");
+};
 load();
 </script></body></html>
