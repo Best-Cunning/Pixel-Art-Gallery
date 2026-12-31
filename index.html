@@ -165,7 +165,7 @@ $("makeCode").onclick=async()=>{
   if(!adminSession)return;
   const code=randomCode();
   const maxUses=Math.max(1,Number($("codeUses").value)||1);
-  const {error}=await sb.from("gallery_codes").insert({"Code":code,mosaic_id:null,max_uses:maxUses,"Actif":true});
+  const {error}=await sb.from("gallery_codes").insert({code,mosaic_id:null,max_uses:maxUses,"Actif":true});
   if(error){alert("Impossible de créer le code : "+error.message);return;}
   $("generatedCode").textContent="Code à conserver : "+code;
   $("generatedCode").classList.remove("hidden");
