@@ -7,7 +7,7 @@
 button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px}
 header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:12px 0 20px}
 .brand{display:flex;align-items:center;gap:14px}.brand img{width:82px;height:62px;object-fit:cover;border-radius:8px}.brand strong{display:block;letter-spacing:3px;color:var(--gold);font-family:Georgia,serif}.brand span{font-size:11px;letter-spacing:4px;color:#ddd}
-nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#38280b,#17120a);color:#ffe3a0;padding:10px 15px;border-radius:9px}.btn.ghost{background:#121212;border-color:#51452c;color:#eee}.btn:hover{filter:brightness(1.2)}
+nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#38280b,#17120a);color:#ffe3a0;padding:10px 15px;border-radius:9px}.btn.ghost{background:#121212;border-color:#51452c;color:#eee}.btn:hover{filter:brightness(1.2)}.btn.danger{border-color:#8f352b;background:linear-gradient(135deg,#45140f,#1b0c0a);color:#ffd8ce}.btn.danger:hover{filter:brightness(1.25)}
 .hero{text-align:center;padding:56px 10px 38px}.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}.hero h1{font:clamp(34px,6vw,64px)/1.05 Georgia,serif;letter-spacing:2px;margin:12px 0;color:#f4d58c}.hero p{color:var(--muted);max-width:620px;margin:14px auto 24px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}.toolbar input{flex:1;min-width:190px}.field,input,textarea,select{background:#090909;color:#f8f2e7;border:1px solid #49391c;border-radius:8px;padding:11px;width:100%;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#15120c;border:1px solid #49391c;color:#c9b98f;padding:8px 13px;border-radius:99px}.filter.active{background:#6d4d13;color:#fff0c4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(160deg,#17140e,#0e0e0e 65%);border:1px solid var(--line);border-radius:14px;overflow:hidden}.preview{height:170px;display:grid;place-items:center;background:radial-gradient(circle,#2c210d,#090909 70%);border-bottom:1px solid var(--line);font-size:46px;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain;padding:8px}.admin-preview{display:block;max-width:220px;max-height:150px;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#080808}.cardbody{padding:15px}.card h3{margin:0 0 5px;color:#f3d28a}.meta,.small{color:var(--muted);font-size:12px}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
@@ -34,7 +34,9 @@ body::after{
 <section id="admin" class="hidden"><div class="panel"><h2>Administration privée</h2><p class="small">La connexion administrateur est séparée : aucun compte visiteur n'est nécessaire. Connecte-toi avec les identifiants admin configurés dans Supabase.</p>
 <div id="adminLogin" class="stack"><div><label>Adresse e-mail administrateur</label><input id="adminName" type="email" placeholder="Ton adresse e-mail Supabase"></div><div><label>Mot de passe administrateur</label><input id="adminPass" type="password"></div><button class="btn" id="adminSignIn">Connexion admin</button></div>
 <div id="adminTools" class="hidden"><div class="row"><button class="btn ghost" id="adminSignOut">Déconnexion admin</button></div><h3>Ajouter une mosaïque</h3><div class="stack"><div><label>Nom</label><input id="newTitle" placeholder="Ex. Dragon doré"></div><div class="row"><div><label>Collection</label><input id="newCategory" placeholder="fantasy"></div><div><label>Image d’aperçu (PNG, JPG, WEBP ou GIF)</label><input id="newPreviewFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><div class="small">Image de miniature uniquement — 5 Mo maximum.</div><img id="newPreviewImage" class="admin-preview hidden" alt="Aperçu de l’image sélectionnée"></div></div><div><label>Texte complet de la mosaïque</label><textarea id="newText" rows="6"></textarea></div><button class="btn" id="addMosaic">Publier la mosaïque</button></div>
-<hr style="border-color:#3a2d16;margin:25px 0"><h3>Créer un code universel</h3><div class="row"><div><label>Nombre maximal d'utilisations</label><input id="codeUses" type="number" min="1" value="1"></div></div><button class="btn" id="makeCode" style="margin-top:12px">Générer le code universel</button><div id="generatedCode" class="notice hidden"></div></div><div id="adminMsg" class="small"></div></div></section>
+<hr style="border-color:#3a2d16;margin:25px 0"><h3>Créer un code universel</h3><div class="row"><div><label>Nombre maximal d'utilisations</label><input id="codeUses" type="number" min="1" value="1"></div></div><button class="btn" id="makeCode" style="margin-top:12px">Générer le code universel</button><div id="generatedCode" class="notice hidden"></div>
+<hr style="border-color:#3a2d16;margin:25px 0"><h3>Gérer les mosaïques</h3><p class="small">Tu peux supprimer ici une mosaïque publiée. Cette action est définitive.</p><div id="adminMosaicList" class="stack"><div class="small">Connecte-toi pour afficher les mosaïques.</div></div>
+</div><div id="adminMsg" class="small"></div></div></section>
 <footer>CUNNING'S CORP® · PIXEL GALLERY<br>Une galerie communautaire de créations en mosaïque.</footer></div><div id="modalHost"></div>
 <script>
 const SUPABASE_URL="https://hkwlrykodhncebpacrlp.supabase.co"; // URL du projet Supabase gratuit
@@ -55,7 +57,7 @@ function render(){const cats=["Tout",...new Set(mosaics.map(m=>m.category).filte
 const q=$("search").value.toLowerCase(),list=mosaics.filter(m=>(activeFilter==="Tout"||m.category===activeFilter)&&(`${m.title} ${m.category}`).toLowerCase().includes(q));$("count").textContent=list.length+" mosaïque(s)";
 $("cards").innerHTML=list.map(m=>`<article class="card"><div class="preview">${m.preview&&/^https?:\/\//i.test(m.preview)?`<img src="${esc(m.preview)}" alt="Aperçu de ${esc(m.title)}" loading="lazy">`:esc(m.preview||"🌌")}</div><div class="cardbody"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.category||"Sans collection")}</div><div class="cardfoot"><span class="meta">${isUnlocked(m.id)?"Débloquée sur cet appareil":"Code requis"}</span><button class="btn" data-id="${esc(m.id)}">${isUnlocked(m.id)?"Copier":"Obtenir"}</button></div></div></article>`).join("");$("cards").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openMosaic(b.dataset.id));}
 async function load(){if(!sb){mosaics=samples;$("setupNotice").textContent="Mode aperçu : connecte Supabase pour activer les codes et l'administration sur Internet.";$("setupNotice").classList.remove("hidden");render();return}
-const {data,error}=await sb.from("mosaics").select("*").eq("published",true).order("created_at",{ascending:false});mosaics=error?[]:data||[];render()}
+const {data,error}=await sb.from("mosaics").select("*").eq("published",true).order("created_at",{ascending:false});mosaics=error?[]:data||[];render();if(adminSession)renderAdminMosaics()}
 function openMosaic(id){const m=mosaics.find(x=>x.id===id);if(!m)return;if(!isUnlocked(id)){pop("Débloquer cette mosaïque",`<p class="small">Entre le code fourni par Cunning's Corp®.</p><form id="redeem" class="stack"><input id="codeInput" required placeholder="XXXX-XXXX-XXXX-XXXX" pattern="[A-Za-z0-9]{4}(-[A-Za-z0-9]{4}){3}"><button class="btn">Valider le code</button><div id="redeemMsg" class="small"></div></form>`);
 $("redeem").onsubmit=async e=>{e.preventDefault();if(!sb){$("redeemMsg").textContent="Le système de codes sera actif après configuration du serveur gratuit.";return}const {data,error}=await sb.rpc("redeem_gallery_code",{p_code:$("codeInput").value.trim().toUpperCase(),p_mosaic_id:id});$("redeemMsg").textContent=error?.message||(data?.message||"Code refusé.");if(!error&&data?.ok){setUnlocked(id);$("modalHost").innerHTML="";render();openMosaic(id)}};return}
 pop(esc(m.title),`<p class="small">Mosaïque débloquée sur cet appareil.</p><pre class="mosaic" id="mosaic">${esc(m.mosaic_text)}</pre><button class="btn" id="copy" style="width:100%">Copier la mosaïque</button><div id="copyMsg" class="small"></div>`);$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(m.mosaic_text);$("copyMsg").textContent="Mosaïque copiée !"}catch{$("copyMsg").textContent="Sélectionne le texte pour le copier."}}}
@@ -72,8 +74,62 @@ if(p?.role!=="admin"){
   await sb.auth.signOut();
   $("adminMsg").textContent="Rôle reçu : "+(p?.role||"aucun")+" — accès refusé.";
   return;
-}adminSession=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");$("adminMsg").textContent="Connecté en administrateur."};
+}adminSession=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");$("adminMsg").textContent="Connecté en administrateur.";await load();renderAdminMosaics()};
 $("adminSignOut").onclick=async()=>{await sb.auth.signOut();adminSession=false;$("adminTools").classList.add("hidden");$("adminLogin").classList.remove("hidden")};
+function renderAdminMosaics(){
+  const host=$("adminMosaicList");
+  if(!host)return;
+  if(!mosaics.length){host.innerHTML='<div class="small">Aucune mosaïque publiée.</div>';return;}
+  host.innerHTML=mosaics.map(m=>`<div class="row" style="justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;gap:12px"><div style="min-width:0"><strong>${esc(m.title)}</strong><div class="small">${esc(m.category||"Sans collection")}</div></div><button class="btn danger" type="button" data-delete-mosaic="${esc(m.id)}">Supprimer</button></div>`).join("");
+  host.querySelectorAll("[data-delete-mosaic]").forEach(button=>button.onclick=()=>deleteMosaic(button.dataset.deleteMosaic));
+}
+async function deleteMosaic(id){
+  if(!adminSession||!sb)return;
+  const mosaic=mosaics.find(m=>String(m.id)===String(id));
+  if(!mosaic)return;
+  if(!confirm(`Supprimer définitivement la mosaïque « ${mosaic.title} » ?`))return;
+
+  // Demander à Supabase de renvoyer l'identifiant supprimé permet de vérifier
+  // qu'une ligne a réellement été supprimée (une règle RLS peut sinon ne rien renvoyer).
+  const {data:deletedRows,error}=await sb.from("mosaics").delete().eq("id",id).select("id");
+  if(error){
+    alert("La suppression a échoué : "+error.message);
+    return;
+  }
+  if(!deletedRows||deletedRows.length===0){
+    alert("Aucune mosaïque n'a été supprimée. Vérifie les autorisations de suppression du compte administrateur dans Supabase.");
+    return;
+  }
+
+  // Supprimer aussi la miniature du bucket, sans annuler la suppression
+  // de la mosaïque si le fichier image n'est plus accessible.
+  let imageWarning="";
+  if(typeof mosaic.preview==="string"){
+    const marker="/storage/v1/object/public/mosaic-previews/";
+    const markerIndex=mosaic.preview.indexOf(marker);
+    if(markerIndex!==-1){
+      try{
+        const objectPath=decodeURIComponent(mosaic.preview.slice(markerIndex+marker.length).split(/[?#]/)[0]);
+        if(objectPath){
+          const {error:storageError}=await sb.storage.from("mosaic-previews").remove([objectPath]);
+          if(storageError)imageWarning=" La miniature n'a pas pu être supprimée du stockage.";
+        }
+      }catch(storageError){
+        console.warn("Impossible de supprimer l'image d'aperçu :",storageError);
+        imageWarning=" La miniature n'a pas pu être supprimée du stockage.";
+      }
+    }
+  }
+
+  mosaics=mosaics.filter(m=>String(m.id)!==String(id));
+  try{
+    const unlocked=JSON.parse(localStorage.getItem("ccpg_unlocked")||"[]");
+    localStorage.setItem("ccpg_unlocked",JSON.stringify(unlocked.filter(unlockedId=>String(unlockedId)!==String(id))));
+  }catch(storageError){console.warn("Impossible de mettre à jour les mosaïques débloquées :",storageError);}
+  render();
+  renderAdminMosaics();
+  $("adminMsg").textContent="Mosaïque supprimée."+imageWarning;
+}
 let selectedPreviewFile=null;
 $("newPreviewFile").onchange=()=>{
   const file=$("newPreviewFile").files?.[0]||null;
